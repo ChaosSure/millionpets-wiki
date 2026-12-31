@@ -48,7 +48,7 @@ function warnings(){
  if(c.identified===false&&sel.length)w.push('未鉴定装备可能无法按属性筛选。');
  if(!filterData.enabled||!r.enabled)w.push(!filterData.enabled?'过滤总开关已关闭。':'本条规则已关闭。');
  if(r.action==='HIDE'&&filterData.autoPickupBlockHidden)w.push('拦截拾取已开启，隐藏的物品也可能无法拾取。');
- $('#summary').innerHTML=`<b>${esc(badgeList(r))}</b>　${esc(sel.map(k=>D.stats[k]?.name||k).join(' ＋ ')||'词条不限')}<div class="small">${esc((c.categories||[]).map(k=>kinds[k]||k).join('、'))} · ${c.implicitOnly?'仅基底词缀':'全部词缀'} · ${c.defenseArchetype==='armor'?'纯护甲':c.defenseArchetype==='shield'?'纯护盾':'底材不限'}</div>${w.length?'<div class="gold mt">'+w.map(esc).join('<br>')+'</div>':''}`;
+ $('#summary').innerHTML=`<b>${esc(badgeList(r))}</b>　${esc(sel.map(k=>D.stats[k]?.name||k).join(' ＋ ')||'词条不限')}${c.nameContains?.length?'<div>名称包含　'+esc(c.nameContains.join('、'))+'</div>':''}<div class="small">${esc((c.categories||[]).map(k=>kinds[k]||k).join('、'))} · ${c.implicitOnly?'仅基底词缀':'全部词缀'} · ${c.defenseArchetype==='armor'?'纯护甲':c.defenseArchetype==='shield'?'纯护盾':'底材不限'}</div>${w.length?'<div class="gold mt">'+w.map(esc).join('<br>')+'</div>':''}`;
 }
 function bindFilter(e){
  let t=e.target,k=t.dataset.bind;if(!k)return;

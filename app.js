@@ -33,7 +33,7 @@ const entry=t=>link('a/'+t.id,art(C[t.category].icon)+`<span><b>${esc(t.title)} 
 const dbLinks={class:'职业技能',gear:'暗金装备',trade:'制作配方',map:'地图词缀',camp:'玩法指南',pets:'宠物技能',boss:'怪物图鉴',tower:'异界遗物',daily:'周常任务',start:'新手课堂'};
 function guide(id){
 let c=C[id];
-if(!c){main.innerHTML=crumb('玩法百科')+pagehead('玩法百科','从角色创建到每周挑战，按主题查找公告规则与实测记录。')+`<div class="grid">${D.categories.map((t,i)=>block(t.id,'',i)).join('')}</div>`+section('入门推荐')+`<div class="cols">${['first','choose','lesson','controls','atlas','loot'].map(k=>entry(A[k])).join('')}</div>`;return}
+if(!c){main.innerHTML=crumb('玩法百科')+pagehead('玩法百科','从角色创建到每周挑战，按主题查找公告规则与实测记录。')+`<div class="grid">${D.categories.map((t,i)=>block(t.id,'',i)).join('')}</div>`+'<p><a class="btn primary" href="fire.html">焰星火法开荒攻略 · 下载过滤器</a></p>'+section('入门推荐')+`<div class="cols">${['first','choose','lesson','controls','atlas','loot'].map(k=>entry(A[k])).join('')}</div>`;return}
 let list=D.articles.filter(x=>x.category===id);if(id==='pets')list=list.slice(10).concat(list.slice(0,10));
 main.innerHTML=crumb(link('guide','玩法百科'),c.name)+pagehead(art(c.icon)+c.name,c.description,link('db/'+dbLinks[id],dbLinks[id]+'图鉴 '+ic('arrow'),'btn'))+`<div class="tags mb">${D.categories.map(t=>link('guide/'+t.id,t.name,'tab '+(id===t.id?'on':''))).join('')}</div><div class="cols">${list.map(entry).join('')}</div>`;
 }
