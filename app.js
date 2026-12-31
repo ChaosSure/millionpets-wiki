@@ -126,12 +126,21 @@ function sublist(){
  observe()
 }
 function jump(n){catPage=n;sublist();scrollTo(0,0)}
+function skillLinks(i){
+ const families=[3078,3086,3090,3094,3100,3104,3108,3112].map(j=>[j,j+1,j+2,j+3])
+ for(let j=0;j<6;j++)families.push([3248+j,3116+j*3,3117+j*3,3118+j*3])
+ const id=i>=3258&&i<=3274?i-142:i
+ const row=families.find(ids=>ids.includes(id))
+ if(!row)return ''
+ const names=j=>D.catalog[j][5]['面板名称']||D.catalog[j][2]
+ return '<h3>同组技能</h3>'+row.filter(j=>j!==id).map(j=>link('r/'+j,esc(names(j)),'toc')).join('')+'<div class="line"></div>'
+}
 function detail(i){
  let r=D.catalog[i];if(!r)return db();
  let [g,b,n,d,text,x,p,key,sourceName]=r;
  let same=D.catalog.map((v,j)=>v[2]===n&&j!==+i?j:-1).filter(j=>j>=0).slice(0,8);
  let matches=D.articles.filter(a=>n.length>=2&&(a.title.includes(n)||a.sections.some(s=>s.body.includes(n)))).slice(0,5);
- main.innerHTML=crumb(link('db','资源图鉴'),link('db/'+g,g),esc(n))+`<div class="article"><div class="sheet"><div class="flex spread"><div class="flex"><button ${p?`data-zoom="${esc(p)}"`:'disabled'}>${pic(p,g,'cataloguephoto')}</button><div><div class="tags">${tag(b||g)}</div><h1>${esc(n)}</h1></div></div>${saveBtn('r/'+i)}</div><div class="section prose">${d?`<h3>${esc(d)}</h3>`:''}${para(text)}${Object.keys(x).length?`<div class="mt">${kv(x)}</div>`:''}</div>${!text&&!Object.keys(x).length?'<div class="notice mt">当前资源只有索引信息，未提供更多说明或数值。</div>':''}<div class="section small">客户端记录　·　${esc(sourceName)}${key?'<br>标识　'+esc(key):''}</div></div><aside><div class="box"><h3>查询关联</h3><button class="btn" id="lookup">${ic('search')} 全站查找此名称</button>${same.map(j=>link('r/'+j,esc(D.catalog[j][0]+' · '+D.catalog[j][1]),'toc')).join('')}${matches.map(a=>link('a/'+a.id,esc(a.title),'toc')).join('')}</div><p class="notice">本页按客户端资源整理，包含旧名称、设计值与未开放内容。请以游戏实装和后续公告为准。</p>${g==='装备词缀'?link('filter','进入战利品过滤器','btn primary'):''}</aside></div>`;
+ main.innerHTML=crumb(link('db','资源图鉴'),link('db/'+g,g),esc(n))+`<div class="article"><div class="sheet"><div class="flex spread"><div class="flex"><button ${p?`data-zoom="${esc(p)}"`:'disabled'}>${pic(p,g,'cataloguephoto')}</button><div><div class="tags">${tag(b||g)}</div><h1>${esc(n)}</h1></div></div>${saveBtn('r/'+i)}</div><div class="section prose">${d?`<h3>${esc(d)}</h3>`:''}${para(text)}${Object.keys(x).length?`<div class="mt">${kv(x)}</div>`:''}</div>${!text&&!Object.keys(x).length?'<div class="notice mt">当前资源只有索引信息，未提供更多说明或数值。</div>':''}<div class="section small">客户端记录　·　${esc(sourceName)}${key?'<br>标识　'+esc(key):''}</div></div><aside><div class="box">${g==='职业技能'?skillLinks(Number(i)):''}<h3>查询关联</h3><button class="btn" id="lookup">${ic('search')} 全站查找此名称</button>${same.map(j=>link('r/'+j,esc(D.catalog[j][0]+' · '+D.catalog[j][1]),'toc')).join('')}${matches.map(a=>link('a/'+a.id,esc(a.title),'toc')).join('')}</div><p class="notice">本页按客户端资源整理，包含旧名称、设计值与未开放内容。请以游戏实装和后续公告为准。</p>${g==='装备词缀'?link('filter','进入战利品过滤器','btn primary'):''}</aside></div>`;
  $('#lookup').onclick=()=>find(n);observe()
 }
 function savepage(){
